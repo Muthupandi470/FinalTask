@@ -24,19 +24,14 @@ public class Loginformtest {
 		FileReader fr=new FileReader("C:\\Users\\muthupandi.s\\Desktop\\FinalTask\\VinothAcademyTask\\Utility\\Data.property");
 		  Properties pr=new Properties();
 		  pr.load(fr);
-		String first = driver.getWindowHandle();
+		String firsturl = driver.getWindowHandle();
 		driver.get(pr.getProperty("url1"));
 		
 		driver.switchTo().newWindow(WindowType.TAB);
 		
 		driver.getWindowHandle();
 		driver.get(pr.getProperty("url2"));  
-		driver.switchTo().window(first);
-//	  
-	  
-	  
-	  //WebDriver driver=new ChromeDriver();
-//		driver.get(pr.getProperty("url"));
+		driver.switchTo().window(firsturl);
 		
 		LoginForm l=new LoginForm(driver);
 		
@@ -44,16 +39,21 @@ public class Loginformtest {
 		l.enterfname(pr.getProperty("FN"));
 		
 		l.enterlname(pr.getProperty("LN"));
-		Thread.sleep(2000);
+		Thread.sleep(1000);
 		l.enterGen();
-		
+		l.course();
+		l.enterStreetAddress(pr.getProperty("Street"));
+		l.enterCity(pr.getProperty("City"));
+		l.enterState(pr.getProperty("State"));
+		l.enterPostalcode(pr.getProperty("Postalcode"));
 		l.enterCountry(pr.getProperty("Country"));
-		
 		l.enterEmail(pr.getProperty("Email"));
-		
+		l.enterMobileNumber(pr.getProperty("Mobilenumber"));
+		l.enterYourQuery(pr.getProperty("EnterYourQuery"));
 		l.enterVerification(pr.getProperty("Verification"));
 		
-		Thread.sleep(2000);
+		Thread.sleep(3000);
+		
 		l.clickSubmit();
 		
   }
